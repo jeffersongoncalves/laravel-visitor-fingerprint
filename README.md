@@ -89,7 +89,9 @@ $threat = VisitorFingerprint::checkThreat($request->ip());
 $threat->isVpn; $threat->isProxy; $threat->isTor; $threat->isDatacenter; $threat->confidence;
 ```
 
-Driver is selected via `visitor-fingerprint.vpn_detection.driver`: `ip_api` or `proxycheck`. Both are best-effort — any lookup failure yields a "clean" result instead of raising, and results are cached per IP.
+Driver is selected via `visitor-fingerprint.vpn_detection.driver`: `ip_api`, `proxycheck` or `vpndetection`. All are best-effort — any lookup failure yields a "clean" result instead of raising, and results are cached per IP.
+
+The `vpndetection` driver ([VPNDetection](https://vpndetection.io)) works without a key; a free key in `VISITOR_FINGERPRINT_VPNDETECTION_API_KEY` keeps `isVpn` answered on every lookup, and an answer without the VPN flag comes back with a `null` confidence. `isProxy` and `isDatacenter` need a paid key. See its [terms](https://vpndetection.io/terms) and [privacy policy](https://vpndetection.io/privacy).
 
 ### GDPR / LGPD export and erasure
 
@@ -121,6 +123,7 @@ return [
     'vpn_detection' => [
         'driver' => env('VISITOR_FINGERPRINT_VPN_DRIVER', 'ip_api'),
         'proxycheck_api_key' => env('VISITOR_FINGERPRINT_PROXYCHECK_API_KEY'),
+        'vpndetection_api_key' => env('VISITOR_FINGERPRINT_VPNDETECTION_API_KEY'),
         'cache_ttl' => env('VISITOR_FINGERPRINT_VPN_CACHE_TTL', 3600),
         'timeout' => env('VISITOR_FINGERPRINT_VPN_TIMEOUT', 2.0),
     ],
