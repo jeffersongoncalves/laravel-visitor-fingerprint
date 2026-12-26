@@ -10,6 +10,7 @@ use JeffersonGoncalves\VisitorFingerprint\GeoIp\IpApiGeoIpDriver;
 use JeffersonGoncalves\VisitorFingerprint\GeoIp\MaxMindGeoIpDriver;
 use JeffersonGoncalves\VisitorFingerprint\VpnDetection\IpApiVpnDetectionDriver;
 use JeffersonGoncalves\VisitorFingerprint\VpnDetection\ProxyCheckVpnDetectionDriver;
+use JeffersonGoncalves\VisitorFingerprint\VpnDetection\VpnDetectionIoVpnDetectionDriver;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -35,6 +36,7 @@ class VisitorFingerprintServiceProvider extends PackageServiceProvider
 
         $this->app->bind(VpnDetectionDriver::class, fn () => match (config('visitor-fingerprint.vpn_detection.driver', 'ip_api')) {
             'proxycheck' => new ProxyCheckVpnDetectionDriver,
+            'vpndetection' => new VpnDetectionIoVpnDetectionDriver,
             default => new IpApiVpnDetectionDriver,
         });
     }
