@@ -6,10 +6,12 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use JeffersonGoncalves\VisitorFingerprint\VpnDetection\IpApiVpnDetectionDriver;
 use JeffersonGoncalves\VisitorFingerprint\VpnDetection\ProxyCheckVpnDetectionDriver;
+use JeffersonGoncalves\VisitorFingerprint\VpnDetection\VpnDetectionIoVpnDetectionDriver;
 
 dataset('vpn_drivers', [
     'ip_api' => [IpApiVpnDetectionDriver::class],
     'proxycheck' => [ProxyCheckVpnDetectionDriver::class],
+    'vpndetection' => [VpnDetectionIoVpnDetectionDriver::class],
 ]);
 
 it('returns a clean result without reporting on connection timeout', function (string $driverClass) {

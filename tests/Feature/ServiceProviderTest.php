@@ -8,6 +8,7 @@ use JeffersonGoncalves\VisitorFingerprint\GeoIp\IpApiGeoIpDriver;
 use JeffersonGoncalves\VisitorFingerprint\VisitorFingerprint;
 use JeffersonGoncalves\VisitorFingerprint\VpnDetection\IpApiVpnDetectionDriver;
 use JeffersonGoncalves\VisitorFingerprint\VpnDetection\ProxyCheckVpnDetectionDriver;
+use JeffersonGoncalves\VisitorFingerprint\VpnDetection\VpnDetectionIoVpnDetectionDriver;
 
 it('publishes the config file', function () {
     expect(config('visitor-fingerprint'))->toBeArray()
@@ -33,4 +34,8 @@ it('binds the default vpn detection driver from config', function () {
     config()->set('visitor-fingerprint.vpn_detection.driver', 'proxycheck');
 
     expect(app(VpnDetectionDriver::class))->toBeInstanceOf(ProxyCheckVpnDetectionDriver::class);
+
+    config()->set('visitor-fingerprint.vpn_detection.driver', 'vpndetection');
+
+    expect(app(VpnDetectionDriver::class))->toBeInstanceOf(VpnDetectionIoVpnDetectionDriver::class);
 });

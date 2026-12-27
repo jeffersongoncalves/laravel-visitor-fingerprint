@@ -75,6 +75,7 @@ return [
     'vpn_detection' => [
         'driver' => env('VISITOR_FINGERPRINT_VPN_DRIVER', 'ip_api'),
         'proxycheck_api_key' => env('VISITOR_FINGERPRINT_PROXYCHECK_API_KEY'),
+        'vpndetection_api_key' => env('VISITOR_FINGERPRINT_VPNDETECTION_API_KEY'),
         'cache_ttl' => env('VISITOR_FINGERPRINT_VPN_CACHE_TTL', 3600),
         'timeout' => env('VISITOR_FINGERPRINT_VPN_TIMEOUT', 2.0),
     ],
