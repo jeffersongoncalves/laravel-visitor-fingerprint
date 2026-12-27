@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.2.0 - 2026-12-27
+
+### Features
+
+- New `vpndetection` VPN detection driver ([VPNDetection](https://vpndetection.io)). Works keyless; set `VISITOR_FINGERPRINT_VPNDETECTION_API_KEY` to keep the VPN flag on every lookup. Select it with `VISITOR_FINGERPRINT_VPN_DRIVER=vpndetection` (#21, thanks @UmanShahzad).
+
+### Docs
+
+- README: using the free IP2Location LITE DB11 and ASN MMDB databases with the `maxmind` GeoIP driver (#22, thanks @kim-ip2location).
+
+The default driver is unchanged (`ip_api`).
+
 ## 1.1.0 - 2026-11-13
 
 ### Fixed
@@ -24,7 +36,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- `BotDetector::isBot()` now flags user agents claiming an obsolete browser version: Internet Explorer (`MSIE`/`Trident`), Chrome < 80 and Firefox < 70. Thresholds live in `BotDetector::MIN_MAJOR_VERSIONS`. Chrome/Firefox on iOS, Opera, Samsung Internet and Edge with current versions stay human. (#9, #10)
+- `BotDetector::isBot()` now flags user agents claiming an obsolete browser version: Internet Explorer (`MSIE`/`Trident`), Chrome \< 80 and Firefox \< 70. Thresholds live in `BotDetector::MIN_MAJOR_VERSIONS`. Chrome/Firefox on iOS, Opera, Samsung Internet and Edge with current versions stay human. (#9, #10)
 
 ### CI
 
@@ -85,4 +97,4 @@ Initial release.
 Extracted from jeffersongoncalves/laravel-short-url into a standalone,
 domain-agnostic package.
 
-## [Unreleased]
+## \[Unreleased\]
