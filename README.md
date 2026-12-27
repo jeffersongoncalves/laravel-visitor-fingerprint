@@ -80,6 +80,27 @@ Schedule::command('geoip:update')->weeklyOn(1, '02:00');
 
 The ASN database is optional — without it (or with the `headers`/`ip_api` driver), isp/asn just stay `null`, same best-effort behavior as everything else in this package.
 
+#### Using IP2Location LITE databases
+
+The `maxmind` driver also reads the free IP2Location LITE databases in MMDB format, with no code change:
+
+- [DB11 LITE MMDB](https://download.ip2location.com/lite/ip2location/db11/IP2LOCATION-LITE-DB11.MMDB.ZIP): country, region, city, coordinates and time zone
+- [ASN LITE MMDB](https://download.ip2location.com/lite/ip2location/asn/IP2LOCATION-LITE-ASN.MMDB.ZIP): AS number and organization (`asn`/`isp`)
+
+Unzip both files and point the existing config keys at them:
+
+```env
+VISITOR_FINGERPRINT_GEOIP_DRIVER=maxmind
+VISITOR_FINGERPRINT_MAXMIND_DB_PATH=/path/to/IP2LOCATION-LITE-DB11.MMDB
+VISITOR_FINGERPRINT_MAXMIND_ASN_DB_PATH=/path/to/IP2LOCATION-LITE-ASN.MMDB
+```
+
+The `geoip:update` command does not fetch these files, so replace them by hand when a new release is out. The databases are updated on the 1st and 15th of each month. The files can be downloaded directly; [registering for LITE](https://www.ip2location.com/register?id=lite) is recommended but not required, and gives a download token for scripted updates.
+
+DB1 LITE (country only) is not supported by this driver, because it reads the database with `city()`. Use DB11 LITE.
+
+IP2Location LITE is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), which requires attribution. Credit IP2Location with a link to https://www.ip2location.com, for example: "This product includes IP2Location LITE data available from [https://www.ip2location.com](https://www.ip2location.com)."
+
 ### VPN / proxy / Tor detection
 
 ```php
